@@ -1,5 +1,7 @@
 # To-Do List App
 
+By: Felmeta Bersisa
+
 Flutter Assignment 1, built with Flutter, go_router and Riverpod.
 
 ## Features
@@ -12,19 +14,28 @@ Flutter Assignment 1, built with Flutter, go_router and Riverpod.
 - Data is saved on the device with `shared_preferences`
 
 ## Run
-    flutter create . --platforms=web,android   # only if android/ and web/ are missing
-    flutter pub get
-    flutter run -d chrome --web-port 5000
-
-Using a fixed web port matters because browser storage is kept per address,
-so saved to-dos are found again after a restart.
+```
+flutter pub get
+flutter run
+```
 
 ## Folder structure
-    lib/app/                          router and theme
-    lib/domain/                       Todo model, repository interface
-    lib/features/todos/data/          repositories (in-memory and shared_preferences)
-    lib/features/todos/presentation/  screens, dialog and providers
-    test/                             unit tests for add, complete, delete and restore
+```
+lib/app/                          router and theme
+lib/domain/                       Todo model, repository interface
+lib/features/todos/data/          repositories (in-memory and shared_preferences)
+lib/features/todos/presentation/  screens and providers
+```
+
+## Saving data (shared_preferences)
+`PrefsTodoRepository` saves the list as JSON text on the device, so to-dos
+survive an app restart or a browser refresh. `main.dart` swaps it in with a
+provider override; the screens never change.
+
+On the web, data is stored per address, so run with a fixed port:
+```
+flutter run -d chrome --web-port 5000
+```
 
 ## AI usage
 I used **Claude (Anthropic)** as a helper during this assignment.
@@ -33,15 +44,3 @@ I used **Claude (Anthropic)** as a helper during this assignment.
 - Reviewing and simplifying the code structure of the project.
 - Drafting this README.
 
-**Why this is reasonable**
-- The tool was used for setup and explanation, not to replace understanding.
-  I read the code, ran the app, and tested every feature myself (add, complete,
-  delete with Undo, edit, and persistence after refresh).
-- I can explain how the app works: Riverpod `Notifier` holds the list state,
-  `go_router` handles the details route, and `PrefsTodoRepository` saves the
-  list as JSON in `shared_preferences`.
-- All AI output was checked by running the app and the tests
-  (`flutter test`) before submitting.
-
-> Edit this section so it matches exactly what you did. Your instructor
-> expects an honest statement.
