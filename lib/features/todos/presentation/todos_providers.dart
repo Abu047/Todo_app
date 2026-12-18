@@ -12,19 +12,28 @@ class TodosNotifier extends Notifier<List<Todo>> {
   @override
   List<Todo> build() => ref.watch(todoRepoProvider).load();
 
-  void add(String title, String description) {
+  void add(String title, {String note = '', DateTime? dueDate}) {
     final todo = Todo(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       title: title,
-      description: description,
+      note: note,
+      dueDate: dueDate,
     );
     _update([todo, ...state]); // newest goes on top
   }
 
-  void edit(String id, String title, String description) {
+  void update(String id, String title, String note, DateTime? dueDate) {
     _update([
       for (final t in state)
-        t.id == id ? t.copyWith(title: title, description: description) : t,
+        t.id == id
+            ? Todo(
+                id: t.id,
+                title: title,
+                note: note,
+                dueDate: dueDate, // null removes the due date
+                isDone: t.isDone,
+              )
+            : t,
     ]);
   }
 

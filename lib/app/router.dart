@@ -9,10 +9,15 @@ final router = GoRouter(
       path: '/',
       builder: (context, state) => const HomeScreen(),
       routes: [
+        // 'todo/new' must come before 'todo/:id', or "new" is read as an id.
         GoRoute(
-          path: 'todos/:id',
+          path: 'todo/new',
+          builder: (context, state) => const TodoDetailScreen(),
+        ),
+        GoRoute(
+          path: 'todo/:id',
           builder: (context, state) =>
-              TodoDetailScreen(id: state.pathParameters['id']!),
+              TodoDetailScreen(id: state.pathParameters['id']),
         ),
       ],
     ),
